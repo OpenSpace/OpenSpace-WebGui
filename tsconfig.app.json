@@ -2,6 +2,7 @@
   "extends": "@openspace/shared-configs/tsconfig.vite.json",
 
   "compilerOptions": {
+    "composite": true,
     "types": ["vite/client", "wicg-file-system-access"],
     "paths": {
       "@/api/*": ["./src/api/*"],

@@ -2,6 +2,7 @@
   "extends": "@openspace/shared-configs/tsconfig.vite.json",
 
   "compilerOptions": {
+    "composite": true,
     "lib": ["ES2023"],
     "types": [],
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
