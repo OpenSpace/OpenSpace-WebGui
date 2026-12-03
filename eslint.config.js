@@ -10,7 +10,6 @@ export default tseslint.config(
     ignores: ['**/*.d.ts'],
     extends: [reactLint],
     languageOptions: {
-      ecmaVersion: 2020,
       globals: globals.browser
     },
     plugins: {
