@@ -116,8 +116,10 @@ export const setupSubscription = createAsyncThunk(
     }
 
     // Instead of throttling each property update, we batch them together.
-    // This ensures we don't miss any updates
-    const batcher = new Batcher<PropertyUpdate>(updateFunc);
+    // This ensures we don't miss any updates. But keep metadata and values separate so
+    // updates for the same URI cannot overwrite each other while waiting to be flushed
+    const valueBatcher = new Batcher<PropertyUpdate>(updateFunc);
+    const metaDataBatcher = new Batcher<PropertyUpdate>(updateFunc);
 
     (async () => {
       for await (const data of topic) {
@@ -132,17 +134,17 @@ export const setupSubscription = createAsyncThunk(
             isEnabled?: boolean;
           };
           // Only include isEnabled when it exists
-          batcher.add({
+          valueBatcher.add({
             [data.uri]: { value, ...(isEnabled !== undefined && { isEnabled }) }
           });
         } else {
-          batcher.add({
+          metaDataBatcher.add({
             [data.uri]: { metaData: data.metaData }
           });
         }
       }
-      // Empty out any remaining updates in the batcher
-      batcher.flush();
+      valueBatcher.flush();
+      metaDataBatcher.flush();
     })();
   }
 );
