@@ -131,6 +131,13 @@
       "int-list-placeholder-text": "integer1, integer2, ...",
       "string-list-placeholder-text": "item1, item2, ..."
     },
+    "numeric-property": {
+      "time-view": {
+        "milliseconds": "Milliseconds",
+        "apply": "Apply time",
+        "conversion-error": "Could not convert the time. Try a different date."
+      }
+    },
     "option-property": {
       "aria-label": "{{guiName}} option input",
       "placeholder": {
