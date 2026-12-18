@@ -40,7 +40,7 @@ function parseMarkdown(content: string): Dependency[] {
   for (const chunk of chunks.slice(1)) {
     const lines = chunk.split('\n');
 
-    const name = lines[0].replace(/^##\s+/, '').trim();
+    const name = (lines[0] ?? '').replace(/^##\s+/, '').trim();
 
     const licenseMatch = chunk.match(/^\*\*License:\*\*\s*(.+)$/m);
     const urlMatch = chunk.match(/^\*\*URL:\*\*\s*(.+)$/m);
@@ -50,8 +50,8 @@ function parseMarkdown(content: string): Dependency[] {
       continue;
     }
 
-    const license = licenseMatch[1].trim();
-    const url = urlMatch[1].trim();
+    const license = (licenseMatch[1] ?? '').trim();
+    const url = (urlMatch[1] ?? '').trim();
 
     // License text is everything after the **URL:** line.
     const urlLineIndex = lines.findIndex((l) => l.startsWith('**URL:**'));
