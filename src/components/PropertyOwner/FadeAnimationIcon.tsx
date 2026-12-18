@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { CSSProperties, SVGProps, useId } from 'react';
 
 interface Props {
   size?: number;
@@ -14,6 +14,11 @@ export function FadeAnimationIcon({
   const stripeWidth = size * 0.15;
   const repeat = size * 0.3;
   const patternId = useId();
+  // Use CSS geometry properties so CEF can resolve radius variables
+  const rectangleStyle: CSSProperties & Pick<SVGProps<SVGRectElement>, 'rx' | 'ry'> = {
+    rx: radius,
+    ry: radius
+  };
 
   return (
     <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden={'true'}>
@@ -40,8 +45,7 @@ export function FadeAnimationIcon({
       <rect
         width={size}
         height={size}
-        rx={radius}
-        ry={radius}
+        style={rectangleStyle}
         fill={`url(#${patternId})`}
       />
     </svg>
